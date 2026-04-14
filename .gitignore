@@ -1,0 +1,4 @@
+build/
+*.user
+*.VC.db
+*.VC.opendb
