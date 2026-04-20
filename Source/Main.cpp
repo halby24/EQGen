@@ -5,6 +5,10 @@
 #include "EQProfileWriter.h"
 #include <iostream>
 #include <string>
+#ifdef _WIN32
+#define NOMINMAX
+#include <windows.h>
+#endif
 
 //==============================================================================
 // コマンドライン引数のパース
@@ -71,6 +75,11 @@ static AppOptions parseArgs(int argc, char* argv[])
 //==============================================================================
 int main(int argc, char* argv[])
 {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
+
     // JUCE GUI 初期化（プラグインエディター表示に必要）
     juce::ScopedJuceInitialiser_GUI juceInit;
 
