@@ -1,9 +1,12 @@
 #include "EQProfileWriter.h"
 #include <algorithm>
 #include <cmath>
+#include <limits>
 
 namespace
 {
+    constexpr double kTargetPeakGainDb = -0.1;
+
     double getOffsetDb(const std::vector<FreqPoint>& freqResponse, bool dcNormalize)
     {
         if (!dcNormalize || freqResponse.empty())
@@ -14,7 +17,7 @@ namespace
 
     double getPreampDb(const std::vector<FreqPoint>& freqResponse, double offsetDb)
     {
-        double maxGain = 0.0;
+        double maxGain = -std::numeric_limits<double>::infinity();
         for (const auto& pt : freqResponse)
         {
             const double g = pt.gainDb - offsetDb;
@@ -22,7 +25,7 @@ namespace
                 maxGain = g;
         }
 
-        return (maxGain > 0.0) ? -maxGain : 0.0;
+        return kTargetPeakGainDb - maxGain;
     }
 
     void writeGraphicEQLine(juce::OutputStream& stream, const std::vector<FreqPoint>& freqResponse, double offsetDb)

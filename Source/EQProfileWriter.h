@@ -16,7 +16,7 @@ public:
     };
 
     // GraphicEQ 形式で書き出す
-    //   Preamp 行: ゲインの最大値が正なら自動で補正
+    //   Preamp 行: 適用後の最大ゲインが -0.1 dB になるよう補正
     //   GraphicEQ 行: 各周波数ポイントのゲイン（dB）
     //
     // freqResponse : FrequencyAnalyzer::analyze() の出力
