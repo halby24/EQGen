@@ -64,8 +64,15 @@ static AppOptions parseArgs(int argc, char* argv[])
         else if (arg == "--irlength")   opts.irLength        = next().getIntValue();
         else if (arg == "--smooth")     opts.smoothingOctaves = next().getDoubleValue();
         else if (arg == "--gui")        opts.showGui         = true;
-        else if (arg == "--help")       opts.showHelp        = true;
+        else if (arg == "--help" || arg == "-h" || arg == "/?")
+                                        opts.showHelp        = true;
         else if (arg == "--test-flat")  opts.testFlat        = true;
+        else
+        {
+            std::cerr << "Unknown option: " << arg << "\n\n";
+            printHelp(argv[0]);
+            std::exit(1);
+        }
     }
     return opts;
 }
